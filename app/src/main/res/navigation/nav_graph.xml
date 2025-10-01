@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/locationFragment">
+
+    <fragment
+        android:id="@+id/locationFragment"
+        android:name="pe.pucp.lab4iotluisjoaquin.fragments.LocationFragment"
+        android:label="Búsqueda de Locaciones">
+        <action
+            android:id="@+id/action_locationFragment_to_pronosticoFragment"
+            app:destination="@id/pronosticoFragment"
+            app:popUpTo="@id/locationFragment"
+            app:popUpToInclusive="false"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/pronosticoFragment"
+        android:name="pe.pucp.lab4iotluisjoaquin.fragments.PronosticoFragment"
+        android:label="Pronósticos del Clima">
+        <argument
+            android:name="locationId"
+            app:argType="integer"
+            android:defaultValue="0"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/deportesFragment"
+        android:name="pe.pucp.lab4iotluisjoaquin.fragments.DeportesFragment"
+        android:label="Pronóstico Futuro"/>
+
+</navigation>
